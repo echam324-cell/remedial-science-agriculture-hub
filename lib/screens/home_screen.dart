@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../data/sample_content.dart';
 import '../data/lesson_content.dart';
 import 'lesson_screen.dart';
+import 'progress_screen.dart';
 import '../models/learning_subject.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -22,7 +23,16 @@ class _HomeScreenState extends State<HomeScreen> {
           Icon(Icons.menu_book_rounded, size: 25), SizedBox(width: 9),
           Expanded(child: Text('Remedial Learning Hub', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18))),
         ]),
-        actions: [IconButton(tooltip: 'About this app', onPressed: () => _showAbout(context), icon: const Icon(Icons.info_outline_rounded))],
+        actions: [
+          IconButton(
+            tooltip: 'My learning progress',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const ProgressScreen()),
+            ),
+            icon: const Icon(Icons.insights_outlined),
+          ),
+          IconButton(tooltip: 'About this app', onPressed: () => _showAbout(context), icon: const Icon(Icons.info_outline_rounded)),
+        ],
       ),
       body: SafeArea(
         child: ListView(
@@ -54,7 +64,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _showTopic(BuildContext context, LearningSubject subject, LearningTopic topic) {
     final lesson = learningLessons[topic.title];
-    if (lesson == null) return;
+    if (lesson == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('This lesson is coming soon.')),
+      );
+      return;
+    }
     Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (_) => LessonScreen(lesson: lesson),
     ));

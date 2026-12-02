@@ -1,6 +1,8 @@
 import '../models/lesson_model.dart';
+import 'grade7_expansion.dart';
 
 const learningLessons = <String, LearningLesson>{
+  ...grade7ExpansionLessons,
   'Microorganisms': LearningLesson(
     title: 'Microorganisms', subject: 'Science', grade: 7, duration: '30 minutes',
     introduction: 'Microorganisms are extremely small living things. Most cannot be seen with the unaided eye; a microscope helps us observe them. They are found in soil, water, air, food and inside the bodies of plants and animals.',

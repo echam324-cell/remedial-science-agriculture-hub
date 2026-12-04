@@ -18,13 +18,13 @@ void main() {
         }
       }
 
-      expect(topicCount, 13, reason: 'The current Grade 7 catalogue contains thirteen lessons');
+      expect(topicCount, 14, reason: 'The current Grade 7 catalogue contains fourteen lessons');
     });
 
     test('each Grade 7 lesson has teaching notes and a usable quiz', () {
       final grade7Lessons = learningLessons.values.where((lesson) => lesson.grade == 7);
 
-      expect(grade7Lessons.length, 13);
+      expect(grade7Lessons.length, 14);
 
       for (final lesson in grade7Lessons) {
         expect(lesson.objectives, isNotEmpty, reason: lesson.title);

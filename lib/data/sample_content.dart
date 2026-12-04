@@ -19,6 +19,7 @@ const learningSubjects = <LearningSubject>[
     title: 'Agriculture', subtitle: 'Build practical farming knowledge', icon: Icons.agriculture_outlined, color: Color(0xFF39845B),
     topics: [
       LearningTopic(title: 'Introduction to Agriculture', description: 'Understand agriculture, its branches, importance and role in everyday life.', grade: 7, duration: '40 min'),
+      LearningTopic(title: 'Agricultural Resources', description: 'Explore natural, human and capital resources used in farming and how to conserve them.', grade: 7, duration: '40 min'),
       LearningTopic(title: 'Soil and Soil Fertility', description: 'Identify soil components and ways to maintain fertility.', grade: 7, duration: '30 min'),
       LearningTopic(title: 'Farm Tools and Equipment', description: 'Recognise common tools and learn their safe uses.', grade: 7, duration: '25 min'),
       LearningTopic(title: 'Soil Erosion and Conservation', description: 'Explain causes of soil erosion and methods of control.', grade: 7, duration: '30 min'),
